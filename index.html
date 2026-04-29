@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Holy Angels Secondary School Results</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f4f4f4; }
+        h1 { background: #2c3e50; color: white; padding: 15px; margin: 0; }
+        button { padding: 10px; margin: 5px; background: #3498db; color: white; border: none; cursor: pointer; }
+        button:hover { background: #2980b9; }
+        .student { background: white; margin: 8px auto; padding: 10px; width: 80%; border-radius: 6px; text-align: left; }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+<h1>Holy Angels Secondary School Result Portal</h1>
+
+<button onclick="showStudents('Grade 9')">Grade 9</button>
+<button onclick="showStudents('Grade 10')">Grade 10</button>
+<button onclick="showStudents('Grade 11 Natural')">11 Natural</button>
+<button onclick="showStudents('Grade 11 Social')">11 Social</button>
+<button onclick="showStudents('Grade 12 Natural')">12 Natural</button>
+<button onclick="showStudents('Grade 12 Social')">12 Social</button>
+
+<div id="results"></div>
+
+<script>
+
+// ---------- NAME GENERATOR ----------
+let firstNames = ["Abel","Dawit","Henok","Samuel","Bereket","Yonas","Natnael","Eyob","Kaleb","Nahom",
+"Selamawit","Rahel","Hana","Meklit","Bethel","Ruth","Saron","Liya","Marta","Eden"];
+
+let lastNames = ["Tesfaye","Bekele","Alem","Girma","Tadesse","Kebede","Tesema","Mekonnen","Desta","Fekadu"];
+
+function randomName() {
+    return firstNames[Math.floor(Math.random()*firstNames.length)] + " " +
+           lastNames[Math.floor(Math.random()*lastNames.length)];
+}
+
+// ---------- SUBJECT SETS ----------
+const subjects = {
+    "Grade 9": ["Amharic","English","Maths","Biology","Chemistry","Physics","Economics","Geography","History","IT","Civics"],
+    "Grade 10": ["Amharic","English","Maths","Biology","Chemistry","Physics","Economics","Geography","History","IT","Civics"],
+
+    "Grade 11 Natural": ["Amharic","English","Maths","Biology","Chemistry","Physics","Agriculture","CHS","IT"],
+    "Grade 12 Natural": ["Amharic","English","Maths","Biology","Chemistry","Physics","Agriculture","CHS","IT"],
+
+    "Grade 11 Social": ["Amharic","English","Maths","Geography","History","Economics","Marketing Management","IT"],
+    "Grade 12 Social": ["Amharic","English","Maths","Geography","History","Economics","Marketing Management","IT"]
+};
+
+// ---------- STUDENT DATABASE ----------
+let schoolData = {};
+
+function createStudents() {
+    for (let grade in subjects) {
+        let list = [];
+        for (let i = 0; i < 100; i++) {
+            list.push(randomName());
+        }
+        schoolData[grade] = list;
+    }
+}
+createStudents();
+
+// ---------- MARK GENERATOR ----------
+function mark() {
+    return Math.floor(Math.random() * 41) + 50; // 50–90
+}
+
+// ---------- MAIN DISPLAY ----------
+function showStudents(grade) {
+    let output = `<h2>${grade} Results</h2>`;
+    let subs = subjects[grade];
+    let students = schoolData[grade];
+
+    for (let i = 0; i < students.length; i++) {
+
+        let total = 0;
+        let marksText = "";
+
+        for (let s = 0; s < subs.length; s++) {
+            let m = mark();
+            total += m;
+            marksText += `${subs[s]}: ${m} | `;
+        }
+
+        let avg = total / subs.length;
+        let status = avg >= 50 ? "pass" : "fail";
+        let statusText = avg >= 50 ? "PASSED" : "FAILED";
+
+        output += `
+        <div class="student">
+            <b>${students[i]}</b><br>
+            ${marksText}<br>
+            Average: ${avg.toFixed(1)} -
+            <span class="${status}">${statusText}</span>
+        </div>
+        `;
+    }
+
+    document.getElementById("results").innerHTML = output;
+}
+
+</script>
+
+</body>
+  </html>
